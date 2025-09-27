@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    #cart-container {
+      display: flex;
+      flex-direction: column; /* Display items vertically */
+    }
+
+    .cart-item {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 10px; /* Add margin to create space between items */
+    }
+  </style>
+  <title>Shopping Cart</title>
+</head>
+<body>
+
+<div id="cart-container" style="width: 100%;"></div>
+<br>
+<br>
+<br>
+<center><button onclick="clearCart()">Clear CART</button></center>
+
+<script>
+  function clearCart() {
+    console.log('inside fun');
+    localStorage.clear();
+    location.reload()
+  }
+
+  function removeProduct(id) {
+    const cartArray = JSON.parse(localStorage.getItem('productArr'))
+    const newProArr = cartArray.filter(ele => ele?.id !== id)
+    localStorage.setItem('productArr',JSON.stringify(newProArr))
+    location.reload()
+  }
+
+  const cartContainer = document.getElementById('cart-container');
+  cartContainer.style.width = '100%';
+  const cartArray = JSON.parse(localStorage.getItem('productArr'))
+  if(cartArray == null){
+    cartContainer.innerHTML = `<div style="text-align: center;"><h1>YOUR CART IS EMPTY</h1></div>`;
+  } else {
+    // Get the container element
+    // Loop through the cart array and create a card for each item
+    cartArray.forEach(item => {
+      const cartItemElement = document.createElement('div');
+      cartItemElement.classList.add('cart-item');
+
+      // Create HTML content for each item
+      cartItemElement.innerHTML = `
+        <div style="display: flex;">
+          <div style="width: 33%;">
+            <img style="width: 100%; height: 20vh;" src=${item.image} alt="productImage">
+          </div>
+          <div style="width: 33%;">
+            <h3>${item.name}</h3>
+          </div>
+          <div style="width: 34%;">
+            <p>${item.price} Rupee</p>
+          </div>
+          <div style="width: 34%;">
+            <button onclick="removeProduct(${item.id})">REMOVE</button>
+          </div>
+        </div>
+      `;
+
+      // Append the item card to the container
+      cartContainer.appendChild(cartItemElement);
+    });
+  }
+</script>
+
+</body>
+</html>
